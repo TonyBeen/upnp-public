@@ -1,0 +1,43 @@
+[Unit]
+# 服务名称，可自定义
+Description=upnp-client
+After=network.target syslog.target ssh.service
+Wants=network.target ssh.service
+
+[Service]
+Restart=on-failure
+RestartSec=5
+Type=simple
+StartLimitInterval=0
+StartLimitBurst=32
+ExecStartPre=/bin/sleep 30
+ExecStart=/usr/local/bin/upnpc \
+    -i eno1 \
+    -p "1022:22/TCP/SSH@UM480XT" \
+    -p "1080:80/TCP/HTTP@UM480XT" \
+    -p "1443:443/TCP/HTTPS@UM480XT" \
+    -p "9090:9090/TCP/Mihomo@UM480XT" \
+    -p "9100:9100/TCP/NodeExporter@UM480XT"
+
+[Install]
+WantedBy=multi-user.target
+
+# 修改完后, 将此文件拷贝至/etc/systemd/system/ 执行以下命令
+
+# 刷新服务列表
+# sudo systemctl daemon-reload
+
+# 设置开机自启
+# sudo systemctl enable upnpc.service
+
+# 启动服务
+# sudo systemctl start upnpc.service
+
+# 查看启动状态
+# sudo systemctl status upnpc.service
+
+# 查看失败信息
+# sudo journalctl -u upnpc.service
+
+# 只保留最近一小时记录
+# sudo journalctl --unit upnpc.service --vacuum-time=1h

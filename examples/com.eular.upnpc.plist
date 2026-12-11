@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.eular.upnpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/upnpc</string>
+        <string>--interface</string>
+        <string>en0</string>
+        <string>--port</string>
+        <string>2022:22/TCP/SSH@MacM4</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/var/log/upnpc/upnpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/upnpc/upnpc.err</string>
+</dict>
+</plist>
