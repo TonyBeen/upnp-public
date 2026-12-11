@@ -1,6 +1,6 @@
 [submodule "3rd/libevent"]
 	path = 3rd/libevent
-	url = ../libevent.git
+	url = https://github.com/TonyBeen/libevent-public.git
 [submodule "3rd/log2"]
 	path = 3rd/log2
 	url = https://github.com/TonyBeen/log2.git
